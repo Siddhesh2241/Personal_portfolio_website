@@ -1,0 +1,34 @@
+# Portfolio Website Development Task List
+
+## 1. Project Initialization [/]
+- [ ] Initialize root directory structure
+- [ ] Setup Backend (Express.js)
+- [ ] Setup Frontend (React + Vite + Tailwind CSS)
+
+## 2. Frontend Development [ ]
+- [ ] Implement Global Styles & Design System (Colors, Fonts)
+- [ ] Build Reusable Components (Button, Card, Input)
+- [ ] Create Header/Navbar
+- [ ] Develop Hero Section (matching JPG design)
+- [ ] Develop Services Section
+- [ ] Develop Projects Section
+- [ ] Develop Contact Form Section
+- [ ] Add Framer Motion Animations
+- [ ] Ensure Mobile Responsiveness
+
+## 3. Backend Development [ ]
+- [ ] Setup Express Server
+- [ ] Implement Project Data API (GET /api/projects)
+- [ ] Implement Contact Form API (POST /api/contact)
+- [ ] Add Input Validation & Error Handling
+- [ ] Setup Local JSON Storage or MongoDB Connection
+
+## 4. Integration & Testing [ ]
+- [ ] Connect Frontend to Backend APIs
+- [ ] Implement CV Download Functionality
+- [ ] Final UI Polish & Responsive Testing
+- [ ] SEO Optimization (Meta tags, Titles)
+
+## 5. Documentation [ ]
+- [ ] Create README.md with setup instructions
+- [ ] Create .env.example

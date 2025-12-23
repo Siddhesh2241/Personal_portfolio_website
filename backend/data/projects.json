@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "Pharma Sales Dashboard",
+    "tech": [
+      "Power BI",
+      "SQL",
+      "Excel"
+    ],
+    "description": "Interactive dashboard for tracking pharmaceutical sales trends and representative performance.",
+    "link": "https://github.com/siddhesh-nikam/pharma-dashboard"
+  },
+  {
+    "id": 2,
+    "title": "Clinical Trial Data Analysis",
+    "tech": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn"
+    ],
+    "description": "Predictive modeling for patient recruitment success in clinical trials using historical data.",
+    "link": "https://github.com/siddhesh-nikam/clinical-analysis"
+  }
+]

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhesh Nikam | Portfolio</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-cream': '#FDFBF0',
+                        'primary-navy': '#1F3A44',
+                        'primary-gold': '#E9A844',
+                        'accent-teal': '#2D5A61',
+                    },
+                    fontFamily: {
+                        'outfit': ['Outfit', 'sans-serif'],
+                        'handwriting': ['Dancing Script', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #FDFBF0;
+            color: #1F3A44;
+            overflow-x: hidden;
+        }
+
+        .hero-circle-outline {
+            border: 2px dashed #E9A844;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(31, 58, 68, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Icon = ({ name, size = 24, className = "" }) => {
+            useEffect(() => { lucide.createIcons(); }, []);
+            return <i data-lucide={name} style={{ width: size, height: size }} className={className}></i>;
+        };
+
+        const Header = () => (
+            <header className="fixed top-0 left-0 w-full z-50 bg-[#FDFBF0]/80 backdrop-blur-md px-6 py-4 md:px-12 md:py-6 flex justify-between items-center shadow-sm">
+                <div className="text-2xl font-bold text-primary-navy tracking-tight">
+                    S.<span className="text-accent-teal">Nikam.</span>
+                </div>
+                <nav className="hidden md:flex items-center space-x-10 text-primary-navy/80">
+                    <a href="#" className="font-bold text-primary-navy">( Home )</a>
+                    <a href="#services" className="hover:text-primary-gold transition-colors font-medium">Services</a>
+                    <a href="#projects" className="hover:text-primary-gold transition-colors font-medium">Projects</a>
+                    <a href="#contact" className="hover:text-primary-gold transition-colors font-medium">Contact</a>
+                </nav>
+                <button className="bg-primary-navy text-white px-8 py-3 rounded-full font-bold hover:bg-accent-teal hover:scale-105 transition-all flex items-center gap-2 shadow-lg shadow-primary-navy/20">
+                    Download CV <Icon name="download" size={18} />
+                </button>
+            </header>
+        );
+
+        const Hero = () => (
+            <section className="min-h-screen pt-32 pb-20 px-6 md:px-24 flex flex-col lg:flex-row items-center justify-between relative">
+                <div className="absolute top-20 left-10 w-64 h-64 bg-primary-gold/5 rounded-full blur-3xl -z-10"></div>
+                <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-teal/5 rounded-full blur-3xl -z-10"></div>
+
+                <div className="flex-1 z-10 text-center lg:text-left">
+                    <h2 className="text-5xl md:text-7xl font-bold text-primary-navy leading-[1.1]">
+                        Hy! I Am <br />
+                        <span className="text-primary-gold">Siddhesh Nikam.</span>
+                    </h2>
+                    <p className="mt-8 text-xl text-primary-navy/70 max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
+                        Specializing in <span className="text-accent-teal font-medium">Data Analysis</span> and <span className="text-accent-teal font-medium">Pharma Reporting</span>. I turn complex datasets into strategic insights.
+                    </p>
+
+                    <div className="mt-12 flex flex-col sm:flex-row items-center gap-10 justify-center lg:justify-start">
+                        <div className="flex items-center gap-4">
+                            <span className="text-5xl font-bold text-accent-teal">02</span>
+                            <div className="text-xs uppercase tracking-[0.2em] text-primary-navy/60 font-bold leading-tight">Years <br /> Experience</div>
+                        </div>
+                        <div className="h-12 w-px bg-primary-navy/10 hidden sm:block"></div>
+                        <div className="flex flex-col">
+                            <span className="text-2xl font-handwriting text-primary-gold italic leading-none">Creative</span>
+                            <span className="text-lg text-primary-navy font-bold tracking-tight">Data Scientist & Analyst</span>
+                        </div>
+                    </div>
+
+                    <div className="mt-16 flex items-center justify-center lg:justify-start gap-4">
+                        {['linkedin', 'github', 'twitter', 'instagram'].map(icon => (
+                            <a key={icon} href="#" className="w-12 h-12 flex items-center justify-center rounded-full border border-primary-navy/10 text-primary-navy hover:bg-primary-gold hover:text-white hover:border-primary-gold hover:scale-110 transition-all shadow-sm bg-white/50 backdrop-blur-sm">
+                                <Icon name={icon} size={20} />
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="flex-1 relative mt-20 lg:mt-0 flex justify-center items-center">
+                    <div className="relative w-[320px] h-[320px] md:w-[500px] md:h-[500px]">
+                        <div className="absolute inset-0 bg-primary-gold/10 rounded-full scale-110"></div>
+                        <div className="absolute inset-0 hero-circle-outline rounded-full"></div>
+                        <div className="absolute inset-8 rounded-full overflow-hidden border-[6px] border-white shadow-2xl bg-white z-10 animate-float">
+                            <img src="Images/profile_new.jpg" alt="Siddhesh Nikam" className="w-full h-full object-cover scale-110 translate-y-2" onError={(e) => { e.target.onerror = null; e.target.src = "https://via.placeholder.com/500?text=Siddhesh+Nikam"; }} />
+                        </div>
+
+                        <div className="absolute top-[15%] -right-12 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-4 z-20 animate-bounce transition-all duration-3000 ease-in-out" style={{ animationDuration: '3s' }}>
+                            <div className="w-10 h-10 rounded-full bg-primary-gold/20 flex items-center justify-center"><Icon name="star" size={20} className="text-primary-gold" /></div>
+                            <div>
+                                <div className="text-sm font-bold text-primary-navy">12k Reviews On</div>
+                                <div className="flex text-primary-gold text-[10px] gap-0.5">★★★★★</div>
+                            </div>
+                        </div>
+
+                        <div className="absolute bottom-[15%] -left-12 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-4 z-20 animate-float" style={{ animationDelay: '1s' }}>
+                            <div className="flex -space-x-3">{[1, 2, 3].map(i => <div key={i} className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white"></div>)}</div>
+                            <div>
+                                <div className="text-sm font-bold text-primary-navy">500+</div>
+                                <div className="text-[10px] text-primary-navy/60 font-bold uppercase tracking-wider">Satisfied Clients</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Services = () => (
+            <section id="services" className="py-32 px-6 md:px-24 bg-white relative overflow-hidden">
+                <div className="max-w-7xl mx-auto">
+                    <div className="flex flex-col items-center text-center mb-24">
+                        <h2 className="text-4xl md:text-5xl font-bold text-primary-navy mb-6">Expert Services</h2>
+                        <div className="w-24 h-1.5 bg-primary-gold rounded-full"></div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                        {[
+                            { title: "Data Analysis", icon: "bar-chart-3", color: "bg-primary-gold/10" },
+                            { title: "Dashboard Dev", icon: "database", color: "bg-primary-navy/5" },
+                            { title: "SQL Analysis", icon: "search", color: "bg-accent-teal/10" },
+                            { title: "Pharma Reporting", icon: "file-text", color: "bg-primary-gold/10" }
+                        ].map((s, i) => (
+                            <div key={i} className="p-10 rounded-[32px] bg-white border border-primary-navy/5 shadow-sm hover:shadow-2xl transition-all duration-500 group cursor-default">
+                                <div className={`mb-8 p-5 rounded-2xl ${s.color} inline-block group-hover:bg-primary-gold transition-colors duration-500`}>
+                                    <Icon name={s.icon} size={32} className="group-hover:text-white transition-colors" />
+                                </div>
+                                <h3 className="text-2xl font-bold text-primary-navy mb-4 group-hover:text-accent-teal transition-colors">{s.title}</h3>
+                                <p className="text-primary-navy/70 leading-relaxed text-sm">Professional services for pharma data and clinical trial insights.</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Projects = () => (
+            <section id="projects" className="py-32 px-6 md:px-24 bg-primary-cream">
+                <div className="max-w-7xl mx-auto">
+                    <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                        <div>
+                            <h2 className="text-4xl md:text-5xl font-bold text-primary-navy mb-6">Featured Projects</h2>
+                            <div className="w-24 h-1.5 bg-primary-gold rounded-full"></div>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        {[1, 2].map(i => (
+                            <div key={i} className="group bg-white rounded-[40px] overflow-hidden border border-primary-navy/5 shadow-xl hover:shadow-2xl transition-all duration-700">
+                                <div className="aspect-[16/9] bg-primary-navy/5 flex items-center justify-center relative overflow-hidden">
+                                    <Icon name="layers" size={80} className="text-primary-navy/10 group-hover:scale-110 transition-transform duration-700" />
+                                </div>
+                                <div className="p-10">
+                                    <h3 className="text-3xl font-bold text-primary-navy mb-4 group-hover:text-primary-gold transition-colors">Phase {i} Clinical Project</h3>
+                                    <p className="text-primary-navy/70 leading-relaxed mb-10 text-lg font-light">Deep-dive data engineering work for a major pharmaceutical firm.</p>
+                                    <a href="#" className="inline-flex items-center gap-3 text-lg font-bold text-primary-navy border-b-2 border-primary-navy/10 pb-1 hover:border-primary-gold hover:text-primary-gold transition-all">
+                                        View Case Study <Icon name="arrow-up-right" size={20} />
+                                    </a>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Contact = () => (
+            <section id="contact" className="py-32 px-6 md:px-24 bg-primary-navy text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-gold/10 rounded-full blur-[120px] -mr-80 -mt-80"></div>
+                <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 className="text-5xl md:text-7xl font-bold mb-8 leading-tight italic">Let's craft <br /><span className="text-primary-gold font-outfit not-italic">Something Great.</span></h2>
+                        <div className="flex items-center gap-6 mt-12">
+                            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-gold"><Icon name="mail" size={24} /></div>
+                            <p className="text-lg">siddhesh.nikam@example.com</p>
+                        </div>
+                    </div>
+                    <div className="bg-white rounded-[40px] p-8 md:p-16 shadow-2xl text-primary-navy">
+                        <div className="space-y-8">
+                            <input className="w-full bg-primary-cream border-none rounded-2xl py-5 px-6 outline-none" placeholder="Your Name" />
+                            <input className="w-full bg-primary-cream border-none rounded-2xl py-5 px-6 outline-none" placeholder="Your Email" />
+                            <textarea className="w-full bg-primary-cream border-none rounded-2xl py-5 px-6 outline-none h-32" placeholder="Your Message" />
+                            <button className="w-full bg-primary-navy text-white font-bold py-5 rounded-2xl hover:bg-primary-gold transition-all">Initialize Connection</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const App = () => (
+            <div className="min-h-screen">
+                <Header />
+                <Hero />
+                <Services />
+                <Projects />
+                <Contact />
+                <footer className="py-12 bg-primary-navy border-t border-white/5 text-center text-white/40 font-bold">© 2025 S.Nikam. Portfolio</footer>
+            </div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
